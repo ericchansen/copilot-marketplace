@@ -1,6 +1,6 @@
 {
   "name": "de-slop",
-  "version": "0.1.1",
-  "description": "Find maintenance cost and visual clutter that lack a current durable requirement or observable user benefit.",
+  "version": "0.1.2",
+  "description": "Find removable maintenance cost, UI clutter, and redundant or misleading copy without losing required behavior or meaning.",
   "skills": "./skills/"
 }

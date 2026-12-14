@@ -65,7 +65,7 @@ field.
 - `api-reverse-engineer` — Capture one exact authorized browser request from an established CDP connection, redact secrets, and prepare it for replay.
 - `azure-doctor` — Diagnose and fix Azure deployments across repos, CI/CD pipelines, subscriptions, and service health.
 - `clean` — Perform post-merge git cleanup by returning to main/master, pulling latest, deleting merged branches, pruning remotes, and verifying a clean state.
-- `de-slop` — Review code, tests, documentation, configuration, generated artifacts, and UI for removable maintenance cost that lacks a current durable requirement or observable user benefit.
+- `de-slop` — Review code, tests, documentation, configuration, generated artifacts, UI, and copy for removable maintenance cost or user-facing noise, preserving required behavior and meaning.
 - `doc-generator` — Generate professional PDF and Word (DOCX) documents from markdown source files.
 - `edge-browser` — Establish and verify Edge CDP connections on an isolated debug profile or the real signed-in profile.
 - `foundry-image-gen` — Generate and edit images with GPT-Image-2/2.5, FLUX.2-flex, and MAI-Image-2.5-Pro/2.6 in Microsoft Foundry; optionally resume batches, compare selected models, and export offline galleries.
