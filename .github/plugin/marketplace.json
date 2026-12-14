@@ -61,7 +61,7 @@
       "name": "git-safety-scan",
       "source": "plugins/git-safety-scan",
       "description": "Scan staged changes or commits for sensitive data before pushing to remote.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "github-writer",

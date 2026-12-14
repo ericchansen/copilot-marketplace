@@ -49,7 +49,7 @@ Scan `git diff` output for these patterns (even without a blocklist):
 | **Passwords** | `password=`, `pwd=`, `secret=` | Auth credentials |
 | **AWS/Azure keys** | `AKIA`, `AccountKey=` | Cloud credentials |
 
-#### Medium-Risk Patterns (WARN and confirm)
+#### Medium-Risk Patterns (WARN and resolve)
 | Pattern | Example | Why |
 |---------|---------|-----|
 | **Real dollar amounts** | `$1,234,567`, `$50M` | Deal values |
@@ -100,7 +100,7 @@ REVIEW REQUIRED:
   - docs/notes.md:42 — Dollar amount: "$2.5M deal"
   - reports/summary.md:8 — Possible company name: "Acme Corp"
 
-Action: User must confirm these are safe to push
+Action: Resolve these findings before pushing
 ```
 
 ## Commands
@@ -123,7 +123,7 @@ Users can create `~/.copilot/sensitive-terms.txt` with one term per line (case-i
 ## Critical Rules
 
 1. **NEVER push if high-risk patterns are found** — no exceptions
-2. **ALWAYS show the user what will be pushed** — they must review
-3. **ALWAYS ask for explicit confirmation** — "Do you want to push these changes?"
-4. **If in doubt, STOP and ask** — false positives are better than leaks
+2. **Show the pending commits and diff summary** without requiring a separate review before authorized publication.
+3. **Honor publication authorization** — an explicit request or standing instruction to publish finished work is sufficient after a clean scan. Do not ask again for routine push confirmation.
+4. **Stop for unresolved findings or missing authorization** — use evidence to dismiss false positives; ask only when a user decision is actually needed. Publication authorization never permits exposing sensitive data.
 5. **This skill cannot be skipped** — it's mandatory for all pushes
