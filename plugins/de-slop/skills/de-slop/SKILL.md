@@ -1,24 +1,29 @@
 ---
 name: de-slop
 description: >-
-  Delete or recommend deleting code, tests, documentation, configuration,
-  generated artifacts, and UI that cost more to maintain than they currently
-  earn. Use for de-slop reviews, redundant or low-value tests, SDK tests, copy
-  tests, dead code, unnecessary abstractions, speculative compatibility, stale
-  UI, visual clutter such as excessive horizontal dividers or boxed callouts
-  with colored left borders, duplicate sources of truth, or requests to identify
-  what should be removed. Every test must catch a plausible regression in
-  behavior owned by this codebase; if no realistic bug is uniquely caught,
-  delete or do not add the test. Review only by default; modify the target only
-  when explicitly asked.
+  Review code, tests, documentation, configuration, generated artifacts, UI,
+  and copy for removable maintenance cost or user-facing noise. Use for de-slop
+  reviews, redundant or low-value tests, SDK tests, literal-copy tests, dead
+  code, unnecessary abstractions, speculative compatibility, stale UI,
+  decorative horizontal dividers or colored-left-border callouts, duplicate
+  sources of truth, redundant or misleading copy, or requests to identify what
+  should be removed. Every test must catch a plausible regression in behavior
+  owned by this codebase; if no realistic bug is uniquely caught, recommend
+  deletion or do not add the test. Review only by default; modify the target
+  only when explicitly asked to fix it. Not for general drafting, UI redesigns,
+  or AI-authorship detection.
 license: MIT
 allowed-tools: Bash, PowerShell
 ---
 
 # De-slop
 
-Delete maintenance cost that does not earn a current durable requirement or an
-observable user benefit. Evidence decides; age, style, and line count do not.
+Find maintenance cost and user-facing noise that do not earn a current durable
+requirement or an observable user benefit. Default to review without modifying
+the target. An explicit fix request permits only finding-scoped deletion or
+simplification, not a redesign or general rewrite.
+
+Evidence decides; age, style, line count, and resemblance to AI output do not.
 
 Preserve security, validation at trust boundaries, accessibility, error
 handling that prevents data loss, and behavior backed by a demonstrated current
@@ -72,9 +77,10 @@ still equals `"cat"` or pin ordinary prose to its current literal.
 
 ## Audit the rest
 
-Inspect the current code, callers, tests, documentation, configuration,
-generated output, rendered UI, and focused history. Do not infer a requirement
-from the mere existence of code, a comment, a test, or an old incident.
+Inspect the requested artifact and relevant code, callers, tests, documentation,
+configuration, generated output, rendered UI, and focused history. Establish
+the user's task and current requirements. Do not infer a requirement from the
+mere existence of code, a comment, a test, or an old incident.
 
 Find evidence for deletion:
 
@@ -91,33 +97,80 @@ Find evidence for deletion:
 - UI elements and instructions that consume attention without helping a user
   understand state or take action.
 
-For rendered UI, specifically flag repeated horizontal dividers and boxes with
-colored left borders when they are decorative rather than necessary for
-hierarchy, state, or action. Prefer spacing and typography over excessive rules
-and boxed sections. Preserve borders or color cues that communicate meaningful
-status, interaction, grouping, or accessibility information.
-
 Trace each candidate to current callers and behavior. Future-proofing,
 speculative compatibility, and "we might need it" are not requirements.
+
+## UI must help the user
+
+Inspect the rendered UI and relevant states when available. If only source is
+available, say so and limit findings to what it establishes. Check responsive
+visibility and accessibility roles before calling labels or containers
+redundant. Trace status indicators to their data and behavior before calling
+them fake; a static value alone does not establish deception.
+
+Look for titles or eyebrow labels that repeat their context, unnecessary nested
+containers, repeated horizontal dividers, and colored-left-border callouts that
+add no useful grouping. Check whether icons, motion, and status badges explain
+an action or real state, and whether implementation details belong in task-facing
+copy. These are candidates, not automatic findings.
+
+Prefer spacing and typography over excessive rules and boxed sections. Preserve
+meaningful status, progress motion, non-color cues, accessible names, keyboard
+focus, contrast, and truthful privacy or safety disclosures. Keep borders and
+color cues that communicate hierarchy, state, interaction, or grouping. Respect
+the existing brand and useful information density; do not exchange one template
+for another.
+
+## Copy must earn its space
+
+Quote the passage and identify its concrete cost: does it mislead, repeat
+information without a purpose, obscure an action, or confuse concepts? Inspect
+empty hype, rhetorical scaffolding, repeated explanations, inconsistent terms
+for a confirmed single concept, and formatting that adds no meaning. A familiar
+sentence pattern is not enough to justify a finding.
+
+Preserve the author's voice, facts, uncertainty, useful repetition and contrasts,
+distinct domain terms, exact identifiers, contract-bound strings, and required
+wording. Do not impose a word blacklist, guess AI authorship, or invent claims,
+examples, or numbers. Missing support does not prove a claim false or disposable:
+flag it for verification and leave it intact unless evidence or explicit
+direction supports changing it.
+
+Authorized copy fixes may delete or minimally rephrase specific passages, not
+rewrite the whole document. General documentation drafting and revision belong
+to a dedicated skill such as technical-writing when available; it is not a
+dependency of this skill.
+
+## Report
+
+Report only high-confidence findings with a concrete maintenance or user-attention
+cost. If the evidence does not justify deletion or simplification, do not invent
+a finding. If no high-confidence waste exists, say so without manufacturing
+refinement suggestions.
+
+Rank findings by removable maintenance burden or user-attention cost. For each
+one state:
+
+- **What exists:** cite the file, line, caller, history, test, or rendered UI.
+- **Why it does not earn its cost:** explain the concrete cost and why it adds
+  no needed behavior or information. For a test, answer the plausible-bug
+  question directly.
+- **Smallest safe change:** propose deletion or in-place simplification,
+  including dependent tests, docs, configuration, generated artifacts, and UI
+  that become unnecessary.
+- **What must remain:** identify any behavior or boundary that still needs
+  protection.
+
+## When fixes are authorized
 
 Remove the shared cause, not one symptom. When an abstraction exists only for a
 worthless test, delete both. When code exists only to support an obsolete
 exception, delete the exception, code, tests, docs, configuration, generated
 artifacts, and UI exposure together.
 
-## Report
-
-Report only high-confidence findings. If the evidence does not justify
-deletion, do not invent a finding. If no high-confidence waste exists, say so.
-
-Rank findings by removable maintenance burden. For each one state:
-
-- **What exists:** cite the file, line, caller, history, test, or rendered UI.
-- **Why it does not earn its cost:** name the missing current requirement or
-  user benefit. For a test, answer the plausible-bug question directly.
-- **Smallest safe deletion:** include dependent tests, docs, configuration,
-  generated artifacts, and UI that become unnecessary.
-- **What must remain:** identify any behavior or boundary that still needs
-  protection.
-
-Remain review-only unless the user explicitly requests fixes.
+Verify changes against the findings, not a style score. Re-check affected
+references and run relevant existing checks for code, test, or configuration
+removals. Inspect changed UI and affected states or interactions when possible.
+For copy, check that no facts, qualifiers, requirements, or distinctive voice
+were lost or added. State unavailable or unrun checks; do not claim rendered
+verification from source inspection alone.
