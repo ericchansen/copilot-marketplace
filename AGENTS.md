@@ -128,6 +128,19 @@ minor or major only when feature or breaking-change semantics require it.
 Synchronize every version-bearing plugin manifest and catalog entry, run the
 existing validation, and verify no version surface was missed.
 
+## M365 packaging pilot
+
+`m365/<name>/manifest.json` opts a plugin into a separate M365 package build.
+Canonical skill content remains under `plugins/<name>/skills/`; do not maintain a
+second copy. Keep the wrapper version synchronized with its plugin version.
+`scripts/build.py` produces ignored `build/` ZIPs and provenance;
+`scripts/validate.py` checks schemas, not runtime compatibility.
+
+Run `python -m unittest discover -s tests`, `python scripts/build.py`,
+`python scripts/validate.py`, and `python scripts/mock_release.py` after packaging
+changes. Install `requirements-dev.txt` for schema checks. Do not configure auth,
+accept terms, or run tenant lifecycle commands for the mock workflow.
+
 ## Formatting
 
 File formatting is enforced by [editorconfig-checker](https://github.com/editorconfig-checker/editorconfig-checker)

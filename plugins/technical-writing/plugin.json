@@ -1,7 +1,7 @@
 {
   "name": "technical-writing",
   "description": "Draft, review, and revise source-grounded technical documentation with STE-inspired clarity and meaning-preservation checks.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Eric Hansen",
     "url": "https://github.com/ericchansen"

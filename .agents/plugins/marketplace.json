@@ -114,7 +114,7 @@
     },
     {
       "name": "technical-writing",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": { "source": "local", "path": "./plugins/technical-writing" },
       "interface": { "displayName": "Technical Writing" },
       "description": "Draft, review, and revise source-grounded technical documentation with STE-inspired clarity and meaning-preservation checks.",

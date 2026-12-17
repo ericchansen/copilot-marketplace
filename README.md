@@ -60,6 +60,19 @@ opencode reads `SKILL.md` from `.opencode/skills/`, `.claude/skills/`, and
 `.agents/skills/` (project and `~/` global). It ignores the `allowed-tools`
 field.
 
+## Microsoft 365 packaging pilot
+
+The existing marketplace installation paths above are unchanged.
+[`technical-writing`](m365/README.md) also has an M365 app-package wrapper built
+from the same canonical skill files. This is a packaging pilot, **not verified
+M365 runtime support**. No other plugin is included in the M365 build.
+
+CI checks the package and simulates personal testing followed by an organization
+catalog submission. Nothing is deployed, no credentials are configured, and no
+admin approval is implied. Tagged GitHub releases attach the pilot ZIP and its
+source/version/hash provenance. See the [build and mock workflow](m365/README.md)
+for details and future live-deployment requirements.
+
 ## Plugins
 
 - `api-reverse-engineer` — Capture one exact authorized browser request from an established CDP connection, redact secrets, and prepare it for replay.

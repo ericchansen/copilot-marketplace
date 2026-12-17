@@ -22,6 +22,18 @@ This is independent, original guidance inspired by
 standard, or a conformance certificate. The default is software clarity, not
 strict STE. Follow the [writing principles](references/writing-principles.md).
 
+## Work within the current host
+
+Use only evidence and capabilities actually available in this host. In coding
+agents, inspect repository files and use existing tools when appropriate. In
+Microsoft 365 Copilot, work from supplied text and accessible sources; do not
+assume local repository access, Bash, PowerShell, or file-editing tools exist.
+The `allowed-tools` metadata does not provide those capabilities.
+
+If a required source or bundled reference cannot be read, state the gap and ask
+for the relevant content. Return proposed text instead of claiming files were
+changed unless an available tool actually saved and verified the change.
+
 ## Choose the operation and profile
 
 Infer the operation from the request:

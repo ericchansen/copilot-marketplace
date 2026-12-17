@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "0.1.1",
+  "id": "255e9470-7cab-544c-baa6-f8243631eb1f",
+  "developer": {
+    "name": "copilot-marketplace contributors",
+    "websiteUrl": "https://github.com/ericchansen/copilot-marketplace",
+    "privacyUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/m365/README.md#privacy-and-terms",
+    "termsOfUseUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/LICENSE"
+  },
+  "name": { "short": "Technical writing pilot", "full": "Technical writing M365 packaging pilot" },
+  "description": {
+    "short": "Source-grounded technical writing, adapted to available host capabilities.",
+    "full": "An M365 packaging pilot of the existing technical-writing skill. Work from supplied text and accessible evidence. No local repository, shell, connectors, or file-editing capability is provided by this package. M365 runtime compatibility is not yet verified."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#FFFFFF",
+  "validDomains": [],
+  "agentSkills": [{ "folder": "skills/technical-writing" }]
+}
