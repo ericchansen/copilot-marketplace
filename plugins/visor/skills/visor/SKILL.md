@@ -16,6 +16,24 @@ Guide a shopper from requirements through inventory discovery, economic
 comparison, evidence validation, and a defensible shortlist. Use Visor when
 requested or available, but accept structured listings from any source.
 
+## Work within the current host
+
+In a coding host with Python and an environment-provided key, use the Public
+API helper as documented below. In Microsoft 365 Copilot or another host
+without that runtime, compare user-supplied listings, quotes, and deal terms;
+no API key or live retrieval is needed for this limited workflow. Never ask
+the user to paste a key or move credentials into chat. This package provides
+no connector, account access, Python runtime, or tools through `allowed-tools`.
+
+Read the relevant comparison and evidence-gate references before evaluating
+deals. If a required reference cannot be read, request its relevant content.
+Preserve supplied source URLs and dates, distinguishing them from checks you
+performed. Mark unavailable dealer-page, exact-VIN history/title, recall, and
+inspection checks unverified; compare economics conditionally and keep listings
+as leads when critical gates are unverified. Do not relax the account-access,
+credential, URL/redirect, or recommendation gates below to compensate for
+missing tools.
+
 ## Always establish the shopping brief
 
 Collect or explicitly mark unknown:

@@ -31,7 +31,7 @@
       "name": "de-slop",
       "source": "plugins/de-slop",
       "description": "Find removable maintenance cost, UI clutter, and redundant or misleading copy without losing required behavior or meaning.",
-      "version": "0.1.2"
+      "version": "0.1.3"
     },
     {
       "name": "doc-generator",
@@ -49,7 +49,7 @@
       "name": "git-code-review",
       "source": "plugins/git-code-review",
       "description": "Run a structured closeout review over local, branch, commit, or PR diffs before shipping.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "git-commit",
@@ -67,7 +67,7 @@
       "name": "github-writer",
       "source": "plugins/github-writer",
       "description": "Write PRs, issues, and comments for GitHub with encoding-safe body files and sanitized, structured content.",
-      "version": "0.1.2"
+      "version": "0.1.3"
     },
     {
       "name": "meeting-transcription",
@@ -97,13 +97,13 @@
       "name": "ti-2026-fantasy-advisor",
       "source": "plugins/ti-2026-fantasy-advisor",
       "description": "Recommend TI 2026 Fantasy roster, Title, and War Banner moves with token-aware local analysis.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "visor",
       "source": "plugins/visor",
       "description": "Research vehicles end to end with supported Visor retrieval, deal evaluation, market context, and evidence-gated shortlists.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     }
   ]
 }

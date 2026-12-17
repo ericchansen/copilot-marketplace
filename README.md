@@ -63,13 +63,16 @@ field.
 ## Microsoft 365 packaging pilot
 
 The existing marketplace installation paths above are unchanged.
-[`technical-writing`](m365/README.md) also has an M365 app-package wrapper built
-from the same canonical skill files. This is a packaging pilot, **not verified
-M365 runtime support**. No other plugin is included in the M365 build.
+Six plugins also have M365 app-package wrappers built from the same canonical
+skill files: `technical-writing`, `de-slop`, `github-writer`, `git-code-review`,
+`visor`, and `ti-2026-fantasy-advisor`. Their limited workflows use supplied
+content when local tools are unavailable. This is a packaging pilot,
+**not verified M365 runtime support**. The [full inventory](m365/README.md#plugin-inventory)
+records the included scope and why the other ten plugins are excluded.
 
 CI checks the package and simulates personal testing followed by an organization
 catalog submission. Nothing is deployed, no credentials are configured, and no
-admin approval is implied. Tagged GitHub releases attach the pilot ZIP and its
+admin approval is implied. Tagged GitHub releases attach the pilot ZIPs and their
 source/version/hash provenance. See the [build and mock workflow](m365/README.md)
 for details and future live-deployment requirements.
 

@@ -14,10 +14,15 @@ from mock_release import simulate
 class M365Package(unittest.TestCase):
     def test_packages_contain_exact_tracked_resources_and_no_other_plugins(self):
         wrappers = sorted(path for path in (ROOT / "m365").iterdir() if path.is_dir())
+        self.assertEqual({path.name for path in wrappers}, {
+            "technical-writing", "de-slop", "github-writer", "git-code-review",
+            "visor", "ti-2026-fantasy-advisor",
+        })
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             info = build(output=output)
             self.assertEqual(len(info["packages"]), len(wrappers))
+            self.assertEqual(len({entry["appId"] for entry in info["packages"]}), len(wrappers))
             for wrapper, entry in zip(wrappers, info["packages"]):
                 source = ROOT / "plugins" / wrapper.name
                 tracked = subprocess.check_output(
@@ -58,14 +63,38 @@ class M365Package(unittest.TestCase):
                 package_files(root, wrapper)
 
     def test_companion_limits_are_enforced(self):
-        for count, size, error in ((21, 1, "maximum 20"), (1, 5_000_001, "exceeds 5 MB"), (3, 4_000_000, "exceeds 10 MB")):
+        cases = (
+            (20, 1, None), (21, 1, "maximum 20"),
+            (1, 5_000_000, None), (1, 5_000_001, "exceeds 5 MB"),
+            (2, 5_000_000, None), (3, 4_000_000, "exceeds 10 MB"),
+        )
+        for count, size, error in cases:
             with self.subTest(count=count, size=size), tempfile.TemporaryDirectory() as temporary:
                 root, wrapper, skill = self.fixture(temporary)
                 for index in range(count):
                     (skill / f"reference-{index}.txt").write_bytes(b"x" * size)
                 subprocess.run(["git", "-C", str(root), "add", "plugins"], check=True)
-                with self.assertRaisesRegex(ValueError, error):
+                if error:
+                    with self.assertRaisesRegex(ValueError, error):
+                        package_files(root, wrapper)
+                else:
                     package_files(root, wrapper)
+
+    def test_tracked_resource_through_symlinked_directory_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, wrapper, skill = self.fixture(temporary)
+            references = skill / "references"
+            references.mkdir()
+            (references / "guide.md").write_text("tracked reference\n")
+            subprocess.run(["git", "-C", str(root), "add", "plugins"], check=True)
+            original = skill / "original-references"
+            references.rename(original)
+            try:
+                references.symlink_to(original, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"Directory symlinks unavailable: {error}")
+            with self.assertRaisesRegex(ValueError, "Linked package path"):
+                package_files(root, wrapper)
 
     def fixture(self, temporary):
         root = Path(temporary)

@@ -3,17 +3,45 @@
 This repository keeps one canonical skill source and adds thin native M365
 app-package wrappers. It does not turn its GitHub marketplace into an M365 registry.
 
-| Plugin | M365 package | Runtime compatibility |
-| --- | --- | --- |
-| technical-writing | Included | Not yet verified |
-| foundry-image-gen | Excluded; depends on a GitHub extension | Not claimed |
-| All other plugins | Excluded from this pilot | Not assessed |
+## Plugin inventory
 
-The technical-writing skill now distinguishes repository-capable coding hosts
-from hosts where only supplied text or accessible sources are available.
-Bundling references does not prove that M365 can load them. The skill must report
-unavailable evidence rather than pretend to read repositories or save files.
-Its `allowed-tools` metadata does not install or provide shell capabilities.
+All 16 plugins were reviewed for a useful workflow without assuming local
+tools. Six are opted in below. **M365 runtime compatibility is unverified for
+every included package**, including access to companions. This targets the
+[Cowork skills package format](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development),
+not every Microsoft 365 Copilot experience. Packaging is not installation,
+publication, admin approval, or evidence that a workflow executes in M365.
+
+| Canonical skill | Package | Useful scope or exclusion reason |
+| --- | --- | --- |
+| [api-reverse-engineer](../plugins/api-reverse-engineer/skills/api-reverse-engineer/SKILL.md) | Excluded | Core capture/replay requires an authorized local CDP connection, Node.js, and protected capture storage. |
+| [azure-doctor](../plugins/azure-doctor/skills/azure-doctor/SKILL.md) | Excluded | Core diagnosis and repair require repository, CLI/pipeline, subscription, and runtime access. A generic advice-only rewrite would lose that workflow. |
+| [clean](../plugins/clean/skills/clean/SKILL.md) | Excluded | Performs local Git checkout, pull, branch deletion, and pruning. |
+| [de-slop](../plugins/de-slop/skills/de-slop/SKILL.md) | Included | Review supplied code, tests, prose, or UI evidence; withhold deletion findings that need unavailable callers or requirements. No repository-wide or rendered-UI claim. |
+| [doc-generator](../plugins/doc-generator/skills/doc-generator/SKILL.md) | Excluded | Actual PDF/DOCX output depends on local Python packages, filesystem access, and Playwright/browser rendering. |
+| [edge-browser](../plugins/edge-browser/skills/edge-browser/SKILL.md) | Excluded | Establishes local Edge/CDP profiles and human-approved desktop connections. |
+| [foundry-image-gen](../plugins/foundry-image-gen/skills/foundry-image-gen/SKILL.md) | Excluded | Requires the bundled GitHub Node extension, local output handling, and configured Foundry inference tools. |
+| [git-code-review](../plugins/git-code-review/skills/git-code-review/SKILL.md) | Included | Advisory review of supplied diffs and supporting code; no repository access, sub-agent pass, test execution, automatic fix, or ship approval implied. |
+| [git-commit](../plugins/git-commit/skills/git-commit/SKILL.md) | Excluded | Stages, commits, rebases, and pushes actual Git history. |
+| [git-safety-scan](../plugins/git-safety-scan/skills/git-safety-scan/SKILL.md) | Excluded | Must inspect actual staged/commit content and the user's local custom blocklist before publication; reviewing pasted text cannot establish that gate. |
+| [github-writer](../plugins/github-writer/skills/github-writer/SKILL.md) | Included | Draft sanitized, structured Markdown for PRs, issues, and comments; no shell, account verification, or GitHub publication assumed. |
+| [meeting-transcription](../plugins/meeting-transcription/skills/meeting-transcription/SKILL.md) | Excluded | Core local transcription/diarization needs PowerShell, CUDA, media tools, gated models, and speaker-review files. |
+| [pr-review-address](../plugins/pr-review-address/skills/pr-review-address/SKILL.md) | Excluded | Requires actual Git rebasing/fixups, GitHub threads, writes, and CI verification. |
+| [technical-writing](../plugins/technical-writing/skills/technical-writing/SKILL.md) | Included | Draft, review, or revise supplied text and accessible sources; propose text when editing tools are absent. |
+| [ti-2026-fantasy-advisor](../plugins/ti-2026-fantasy-advisor/skills/ti-2026-fantasy-advisor/SKILL.md) | Included | Existing heuristic fallback for supplied banner state when helper/browser/Node/real data are unavailable; not exact EV or current-roster validation. |
+| [visor](../plugins/visor/skills/visor/SKILL.md) | Included | Conditional comparison of supplied listings and deal terms without API keys or Python; missing evidence keeps listings as leads, not verified buy recommendations. |
+
+Coding-host workflows and existing GitHub/Claude/Codex installs are retained.
+`allowed-tools` supplies no capabilities. If a required companion cannot be
+read, the skills request its content rather than inventing evidence or claiming
+to have run tools.
+
+Visor retains its [account-access restrictions](../plugins/visor/skills/visor/references/account-state.md)
+and [URL, title/history, recall, and inspection gates](../plugins/visor/skills/visor/references/evidence-gates.md).
+The TI package preserves both MIT notices and its
+[data-license boundary](../plugins/ti-2026-fantasy-advisor/skills/ti-2026-fantasy-advisor/tools/vendor/README.md):
+no external match dataset is bundled, and synthetic test fixtures are never
+valid recommendation data.
 
 ## Build and checks
 
@@ -27,12 +55,28 @@ python scripts/validate.py
 python scripts/mock_release.py
 ```
 
-The build copies exact bytes from
-`plugins/technical-writing/skills/technical-writing/`, generates required PNG
-icons, and produces its ZIP plus `build-info.json` in ignored `build/`.
-No other plugin, GitHub extension, MCP configuration, or tenant state is included.
-The wrapper version must match the plugin version. Keep its app ID stable for
-future updates to the same deployment; forks need their own identities.
+The [builder](../scripts/build.py) selects only wrappers under `m365/`, copies
+current exact bytes of **Git-tracked** canonical files from each matching
+`plugins/<name>/skills/<name>/`, and generates required PNG icons. It rejects
+symlinks/path escapes and missing tracked files; untracked files and ignored
+caches or local credentials are not copied. Stage intentional new canonical
+resources before building. The ZIPs and `build-info.json` go to ignored `build/`.
+No excluded plugin resources, GitHub extension, MCP configuration, or tenant
+state is included. Bundled scripts are resources, not an installed runtime or
+permission to execute them.
+
+The [documented companion caps](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development#companion-file-limits)
+are enforced per skill: 20 files, 5 MB each, 10 MB total (the builder uses
+conservative decimal MB). Current companion counts, excluding `SKILL.md`, are
+six for technical-writing, five for visor, thirteen for TI, and zero for the other
+three packages. All are below the caps. The
+[package tests](../tests/test_m365_packages.py) compare every ZIP resource with
+its tracked canonical bytes and cover untracked-file exclusion, deterministic
+output, cap rejection, and altered-artifact rejection.
+
+Each wrapper version must match its plugin version. Keep all six sample app
+IDs stable for future updates to the same deployment; forks need their own
+identities. The existing technical-writing app ID is unchanged.
 
 Validation retrieves public JSON schemas and checks manifests and catalog
 references, without tenant credentials. This is not service validation, a
@@ -67,6 +111,7 @@ released CLI and tenant policy before enabling any live step.
 
 ## Privacy and terms
 
-This wrapper adds no backend or telemetry. Source is covered by the repository's
-[MIT license](../LICENSE), without warranty. Text and files supplied to Copilot
+These wrappers add no backend or telemetry. Source is covered by the repository's
+[MIT license](../LICENSE) and the bundled TI license notices, without warranty.
+Text and files supplied to Copilot
 remain subject to that host's data handling, licensing, and tenant policies.

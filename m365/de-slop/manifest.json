@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "0.1.3",
+  "id": "19a848d9-0960-4856-9f90-75b17674d86e",
+  "developer": {
+    "name": "copilot-marketplace contributors",
+    "websiteUrl": "https://github.com/ericchansen/copilot-marketplace",
+    "privacyUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/m365/README.md#privacy-and-terms",
+    "termsOfUseUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/LICENSE"
+  },
+  "name": { "short": "De-slop pilot", "full": "De-slop M365 packaging pilot" },
+  "description": {
+    "short": "Review supplied code, prose, or UI evidence for removable cost and noise.",
+    "full": "Review supplied artifacts without inventing repository-wide findings. Return proposed changes when editing tools are unavailable. This package supplies no shell, repository access, or UI inspection tools. M365 runtime compatibility is not yet verified."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#FFFFFF",
+  "validDomains": [],
+  "agentSkills": [{ "folder": "skills/de-slop" }]
+}

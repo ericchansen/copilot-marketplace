@@ -1,6 +1,6 @@
 ---
 name: github-writer
-description: "Use for any GitHub CLI command that writes PR, issue, or comment content. Prevents shell encoding corruption by writing markdown to a body file first and enforces content quality: no machine-specific paths, generic repro steps, and structured sections. Triggers: github-writer, gh-writer, create PR, open pull request, edit PR, create issue, edit issue, comment on issue, push and create PR, gh pr, gh issue, file a bug, open a bug."
+description: "Draft GitHub PRs, issues, and comments, or use for any GitHub CLI command that writes them. Prevents shell encoding corruption by writing markdown to a body file first and enforces content quality: no machine-specific paths, generic repro steps, and structured sections. Triggers: github-writer, gh-writer, draft PR, draft issue, create PR, open pull request, edit PR, create issue, edit issue, comment on issue, push and create PR, gh pr, gh issue, file a bug, open a bug."
 license: MIT
 allowed-tools: Bash, PowerShell
 ---
@@ -8,6 +8,18 @@ allowed-tools: Bash, PowerShell
 # GitHub Content Writer
 
 Write PRs, issues, and comments using `gh` CLI with encoding safety AND content quality enforcement.
+
+## Work within the current host
+
+When drafting, including in Microsoft 365 Copilot without shell or GitHub
+tools, return proposed Markdown using the content quality rules below. Work
+from supplied evidence; request missing details and mark unavailable environment
+or version information unknown rather than inventing it. Do not run the CLI
+workflow or claim an account check, file write, or GitHub publication occurred.
+The `allowed-tools` metadata does not supply tools or GitHub access.
+
+The CLI workflow applies only when `gh` and file tools are available and a write
+is authorized. A drafting request alone never authorizes publication.
 
 ## When to Use
 
@@ -146,9 +158,9 @@ Explain what this PR changes and why the change is needed in one logical paragra
 
 ## Critical Rules
 
-1. **ALWAYS** use `--body-file` with a temp markdown file -- no exceptions
+1. **ALWAYS** use `--body-file` with a temp markdown file for CLI writes -- no exceptions
 2. **NEVER** hard-wrap prose or bullets to a fixed column -- let GitHub soft-wrap them
 3. **NEVER** include machine-specific info -- sanitize before writing
-4. **ALWAYS** include version info in bug reports -- get it programmatically
+4. **ALWAYS** include version info in bug reports -- get it programmatically when possible; otherwise request verified output or mark it unknown
 5. **ALWAYS** use generic placeholders in reproduction steps
 6. **REVIEW** content for PII/internal data before posting -- treat this as a public-facing communication

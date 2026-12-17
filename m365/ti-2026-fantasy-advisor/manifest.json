@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "0.1.1",
+  "id": "baf69c39-2a39-44fc-9896-9dc86b365632",
+  "developer": {
+    "name": "copilot-marketplace contributors",
+    "websiteUrl": "https://github.com/ericchansen/copilot-marketplace",
+    "privacyUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/m365/README.md#privacy-and-terms",
+    "termsOfUseUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/LICENSE"
+  },
+  "name": { "short": "TI 2026 Fantasy pilot", "full": "TI 2026 Fantasy advisor M365 packaging pilot" },
+  "description": {
+    "short": "Give qualified heuristic banner advice from supplied TI Fantasy state.",
+    "full": "Use the existing fallback guidance when the live helper or local analyzer is unavailable. Never treat synthetic fixtures as match data or claim exact gains from heuristics. This package supplies no browser, Node.js runtime, or historical match dataset. M365 runtime compatibility is not yet verified."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#FFFFFF",
+  "validDomains": [],
+  "agentSkills": [{ "folder": "skills/ti-2026-fantasy-advisor" }]
+}
