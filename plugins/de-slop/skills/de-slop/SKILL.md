@@ -25,6 +25,18 @@ simplification, not a redesign or general rewrite.
 
 Evidence decides; age, style, line count, and resemblance to AI output do not.
 
+## Work within the current host
+
+In coding hosts, inspect the repository and use the workflow below. In Microsoft
+365 Copilot or another host without repository tools, review supplied code,
+tests, prose, or UI evidence only. Do not infer unused code or redundant tests
+without the relevant callers, requirements, and coverage; request missing
+context or withhold the finding. Do not claim repository-wide or rendered-UI
+verification from excerpts. The `allowed-tools` metadata grants no tools.
+
+If fixes are authorized but no file-editing tool is available, return a proposed
+patch or revised passage, not a claim that files changed or checks ran.
+
 Preserve security, validation at trust boundaries, accessibility, error
 handling that prevents data loss, and behavior backed by a demonstrated current
 requirement. Simpler but wrong is not de-slopped.

@@ -14,6 +14,24 @@ question. Use `references/sources.md` to cite or qualify claims. Read
 
 The goal is to give the user one concrete next action, not a generic tier list.
 
+## Work within the current host
+
+Use the live helper only with an available interactive browser; use the local
+analyzer only with Node.js and suitable, separately permitted data.
+Microsoft 365 packaging and `allowed-tools` do not supply those capabilities.
+When they are unavailable, use the existing qualified fallback procedure with
+the supplied screenshots or text. If images cannot be inspected, request the
+relevant text; if required bundled references cannot be read, request their
+content before advising.
+
+Label fallback advice heuristic, never exact EV or a multi-token simulation.
+Do not use synthetic fixtures as real data. Without current tournament evidence,
+do not recommend current players or claim a roster is eligible; limit advice
+to supported banner mechanics and state period/data uncertainty. Report missing
+inputs that could change the decision and keep fallback confidence at Medium
+or lower. The tool-dependent steps below do not require unavailable tools to
+be installed or imply that they ran.
+
 ## Setup and portability
 
 Resolve every relative reference from this installed skill directory, not the

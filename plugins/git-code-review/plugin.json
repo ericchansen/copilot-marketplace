@@ -1,7 +1,7 @@
 {
   "name": "git-code-review",
   "description": "Run a structured closeout review over local, branch, commit, or PR diffs before shipping.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Eric Hansen",
     "url": "https://github.com/ericchansen"

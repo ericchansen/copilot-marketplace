@@ -1,0 +1,55 @@
+name: M365 package pilot (mock deployment)
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests
+      - run: python scripts/build.py
+      - run: python scripts/validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m365-pilot-packages
+          path: build/
+          if-no-files-found: error
+
+  mock-promotion:
+    name: SIMULATION ONLY - personal then catalog
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: m365-pilot-packages
+          path: build/
+      - name: Inspect packages and simulate promotion (no M365 calls)
+        run: |
+          python scripts/mock_release.py > simulation.json
+          cat simulation.json
+          {
+            echo '## Simulation only - nothing deployed'
+            echo 'Personal installation: simulated. Runtime verification: not performed.'
+            echo 'Organization catalog: illustrative only; not submitted or approved.'
+            echo '```json'
+            cat simulation.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

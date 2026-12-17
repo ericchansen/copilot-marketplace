@@ -10,3 +10,6 @@ __pycache__/
 Thumbs.db
 
 local.json
+
+# Generated M365 packages and provenance
+build/

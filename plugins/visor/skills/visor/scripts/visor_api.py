@@ -18,7 +18,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 
-PLUGIN_VERSION = "0.3.1"  # keep in sync with plugins/visor/plugin.json
+PLUGIN_VERSION = "0.3.2"  # keep in sync with plugins/visor/plugin.json
 BASE_URL = "https://api.visor.vin/v1"
 USER_AGENT = f"visor/{PLUGIN_VERSION}"
 DEFAULT_FIELDS = ",".join(

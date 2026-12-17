@@ -1,6 +1,6 @@
 ---
 name: git-code-review
-description: 'Run a structured closeout review on local git diffs, branches, commits, or PR changes before commit or ship. Verifies findings against the real code, fixes at the right ownership boundary, and reruns until clean. Use when the user says "git-code-review", "review my code", "code review", "closeout review", "review this branch/PR", "review before I push", or asks for a second pass after non-trivial edits.'
+description: 'Review supplied code diffs or run a structured closeout review on local git diffs, branches, commits, or PR changes before commit or ship. Verifies findings against available code, fixes at the right ownership boundary when authorized, and reruns until clean. Use when the user says "git-code-review", "review my code", "code review", "closeout review", "review this diff", "review this branch/PR", "review before I push", or asks for a second pass after non-trivial edits.'
 license: MIT
 allowed-tools: Bash, PowerShell, Task
 ---
@@ -8,6 +8,22 @@ allowed-tools: Bash, PowerShell, Task
 # Git Code Review
 
 Run a structured review as a closeout check before commit, push, or ship. Treat review output as **advisory** — never apply it blindly.
+
+## Work within the current host
+
+In coding hosts, use the repository workflow below. In Microsoft 365 Copilot or
+another host without repository, shell, or review-agent tools, review the
+supplied diff and supporting code directly instead of executing Steps 1-4.
+Ask for the diff if it is absent; do not treat a PR URL as access to its code.
+Request surrounding code when a finding depends on it and report only issues
+the supplied evidence establishes. Consider concrete security regressions too,
+but do not claim an independent security pass without one.
+
+In that supplied-diff mode, return advisory findings and proposed corrections
+only. Report the supplied scope, missing context, and unrun checks; no findings
+in an excerpt is not a clean repository review or ship approval. Do not claim
+files were edited, tests ran, or sub-agents reviewed anything.
+`allowed-tools` grants no tools.
 
 ## When to Use
 

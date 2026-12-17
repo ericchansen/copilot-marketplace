@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "0.1.3",
+  "id": "27c6cd7d-c2c0-49a9-b2ed-208e774cf6e4",
+  "developer": {
+    "name": "copilot-marketplace contributors",
+    "websiteUrl": "https://github.com/ericchansen/copilot-marketplace",
+    "privacyUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/m365/README.md#privacy-and-terms",
+    "termsOfUseUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/LICENSE"
+  },
+  "name": { "short": "GitHub writer pilot", "full": "GitHub writer M365 packaging pilot" },
+  "description": {
+    "short": "Draft sanitized, structured GitHub PRs, issues, and comments from evidence.",
+    "full": "Draft Markdown from supplied facts without publishing to GitHub. Missing version or environment details remain explicit. This package supplies no GitHub connection, shell, or publication tools. M365 runtime compatibility is not yet verified."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#FFFFFF",
+  "validDomains": [],
+  "agentSkills": [{ "folder": "skills/github-writer" }]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "0.3.2",
+  "id": "0bdc36e5-9e9c-45c9-9221-674cd632db07",
+  "developer": {
+    "name": "copilot-marketplace contributors",
+    "websiteUrl": "https://github.com/ericchansen/copilot-marketplace",
+    "privacyUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/m365/README.md#privacy-and-terms",
+    "termsOfUseUrl": "https://github.com/ericchansen/copilot-marketplace/blob/master/LICENSE"
+  },
+  "name": { "short": "Visor comparison pilot", "full": "Visor M365 packaging pilot" },
+  "description": {
+    "short": "Compare supplied vehicle listings and deal terms with strict evidence gates.",
+    "full": "Compare supplied listings and quotes without an API key. Missing dealer-page, history, title, recall, or inspection evidence stays unverified. This package supplies no Visor connector, account access, Python runtime, or live inventory. M365 runtime compatibility is not yet verified."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#FFFFFF",
+  "validDomains": [],
+  "agentSkills": [{ "folder": "skills/visor" }]
+}
